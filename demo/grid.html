@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Grid Helper — Usage Examples</title>
+	<link rel="stylesheet" href="../src/snippets/grid.css">
+	<style>
+		/* Demo-only styling (not part of grid.css) */
+		body {
+			font-family: system-ui, sans-serif;
+			max-width: 60rem;
+			margin: 2rem auto;
+			padding: 0 1rem;
+			color: #222;
+		}
+		h1 { margin-bottom: 0.25rem; }
+		h2 {
+			margin-top: 2.5rem;
+			font-size: 1.1rem;
+			color: #555;
+			border-bottom: 1px solid #ddd;
+			padding-bottom: 0.25rem;
+		}
+		code {
+			background: #f2f2f2;
+			padding: 0.1rem 0.35rem;
+			border-radius: 3px;
+			font-size: 0.9em;
+		}
+		.demo-cell {
+			background: #e3ecf7;
+			border: 1px solid #9db8d9;
+			padding: 1rem;
+			text-align: center;
+		}
+		.demo-cell.alt { background: #f7ece3; border-color: #d9b89d; }
+		/* Force wrapping in the gap demos: cells can't shrink below 40%,
+		   so exactly two land per line. (Real flex cells shrink to fit
+		   one line by default — spans are proportions, not hard widths.) */
+		.wrap-demo .demo-cell { min-width: 40%; }
+	</style>
+</head>
+<body>
+	<h1>Grid Helper</h1>
+	<p>A 5-part flex layout. Wrap cells in <code>.row</code>, size them with <code>.col-N</code> or <code>.col</code>. No gaps by default; add <code>gap-x</code> and/or <code>gap-y</code> to opt in.</p>
+
+	<h2><code>.col</code> — divides the row among itself</h2>
+	<p>N <code>.col</code> cells in a row split it into N equal parts:</p>
+	<div class="row">
+		<div class="col demo-cell">.col (½)</div>
+		<div class="col demo-cell">.col (½)</div>
+	</div>
+	<div class="row">
+		<div class="col demo-cell">.col (⅓)</div>
+		<div class="col demo-cell">.col (⅓)</div>
+		<div class="col demo-cell">.col (⅓)</div>
+	</div>
+	<div class="row">
+		<div class="col demo-cell">.col (full width, alone)</div>
+	</div>
+
+	<h2>Fixed spans <code>.col-1</code> … <code>.col-5</code></h2>
+	<p><code>.col-N</code> takes N/5 of the row. Spans adding up to 5 fill a row; the rest wrap:</p>
+	<div class="row">
+		<div class="col-1 demo-cell">.col-1</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+	<div class="row">
+		<div class="col-3 demo-cell">.col-3</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+	<div class="row">
+		<div class="col-4 demo-cell">.col-4</div>
+		<div class="col-1 demo-cell">.col-1</div>
+	</div>
+	<div class="row">
+		<div class="col-5 demo-cell">.col-5 (full row)</div>
+	</div>
+
+	<h2>Mixed: fixed span + <code>.col</code> soaks up the rest</h2>
+	<div class="row">
+		<div class="col-2 demo-cell">.col-2 (fixed ⅖)</div>
+		<div class="col demo-cell">.col (fills remaining ⅗)</div>
+	</div>
+	<div class="row">
+		<div class="col demo-cell">.col (fills ⅗)</div>
+		<div class="col-2 demo-cell">.col-2 (fixed ⅖)</div>
+	</div>
+
+	<h2>Gap utilities</h2>
+	<p>
+		<code>.gap-x</code> = space <strong>between cells</strong> within a line (column-gap).<br>
+		<code>.gap-y</code> = space <strong>between wrapped lines</strong> (row-gap) — only visible when cells wrap to multiple lines.
+	</p>
+	<p>Each example below uses four cells forced two-per-line, so two lines are always visible:</p>
+	<p>No gap (default):</p>
+	<div class="row wrap-demo">
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+	<p><code>gap-x</code> — horizontal gaps between cells, none between lines:</p>
+	<div class="row gap-x wrap-demo">
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+	<p><code>gap-y</code> — no horizontal gaps, vertical gaps between lines:</p>
+	<div class="row gap-y wrap-demo">
+		<div class="col-2 demo-cell alt">.col-2</div>
+		<div class="col-2 demo-cell alt">.col-2</div>
+		<div class="col-2 demo-cell alt">.col-2</div>
+		<div class="col-2 demo-cell alt">.col-2</div>
+	</div>
+	<p>Both — <code>class="row gap-x gap-y"</code>:</p>
+	<div class="row gap-x gap-y wrap-demo">
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+
+	<h2>Independent rows</h2>
+	<p>Separate <code>.row</code> divs are fully independent — each sizes and gaps on its own. Note <code>row-gap</code> only applies <em>within</em> one row, so space between stacked rows is just margin (or a gap on a wrapper container):</p>
+	<div class="row gap-x gap-y wrap-demo">
+		<div class="col-2 demo-cell">.col-2</div>
+		<div class="col-2 demo-cell">.col-2</div>
+	</div>
+	<div class="row gap-x gap-y wrap-demo" style="margin-top: 1rem">
+		<div class="col-3 demo-cell alt">.col-3</div>
+		<div class="col demo-cell alt">.col</div>
+	</div>
+
+	<h2>Typical layout: sidebar + content</h2>
+	<div class="row">
+		<div class="col-2 demo-cell">Sidebar (.col-2)</div>
+		<div class="col-3 demo-cell alt">Main content (.col-3)</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Flex container – the “row” */
+.row {
+    display: flex;
+    flex-wrap: wrap;                        /* overfull rows wrap */
+    gap: 0rem;                              /* space between cells */
+}
+
+.row.gap-x    { column-gap: 1rem; }         /* between cells */
+.row.gap-y    { row-gap: 1rem; }            /* between wrapped lines */
+
+.col,
+.col-1 { flex: 1 1 0; min-width: 0; }       /* 1/5 of the row */
+
+.col-2 { flex: 2 1 0; min-width: 0; }       /* 2/5 */
+.col-3 { flex: 3 1 0; min-width: 0; }       /* 3/5 */
+.col-4 { flex: 4 1 0; min-width: 0; }       /* 4/5 */
+.col-5 { flex: 5 1 0; min-width: 0; }       /* 5/5 = full row */
