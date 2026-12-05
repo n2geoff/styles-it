@@ -1,3 +1,6 @@
-# White Label CSS
+# Styles It
 
-A smaller, classless css, version of [stylelite](https://github.com/n2geoff/stylelite) that is geared closer to native web look and feel
+A collection of minimal stylesheets, snippets, and web-components
+
+---
+> ASIDE: Started as hack of [stylelite](https://github.com/n2geoff/stylelite) for native look
